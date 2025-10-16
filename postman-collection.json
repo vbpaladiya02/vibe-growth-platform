@@ -1,0 +1,473 @@
+{
+  "info": {
+    "name": "Vibe Growth Platform API",
+    "description": "Marketing Intelligence API for campaign performance analytics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "dev-api-key-12345",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "dev-api-key-12345",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Get Health Status",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check service health status, uptime, p95 latency, and error rate. No authentication required."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Campaigns",
+      "item": [
+        {
+          "name": "List All Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["campaigns"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get a paginated list of all campaigns with KPIs"
+          },
+          "response": []
+        },
+        {
+          "name": "List Active Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns?status=active&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["campaigns"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get only active campaigns"
+          },
+          "response": []
+        },
+        {
+          "name": "List Campaigns by Channel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns?channel=meta",
+              "host": ["{{baseUrl}}"],
+              "path": ["campaigns"],
+              "query": [
+                {
+                  "key": "channel",
+                  "value": "meta"
+                }
+              ]
+            },
+            "description": "Filter campaigns by channel (meta, google, x, linkedin)"
+          },
+          "response": []
+        },
+        {
+          "name": "List Campaigns with Date Range",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns?dateFrom=2025-10-01&dateTo=2025-10-14",
+              "host": ["{{baseUrl}}"],
+              "path": ["campaigns"],
+              "query": [
+                {
+                  "key": "dateFrom",
+                  "value": "2025-10-01"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2025-10-14"
+                }
+              ]
+            },
+            "description": "Filter campaign stats by date range"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Campaign by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/campaigns/cmp_001",
+              "host": ["{{baseUrl}}"],
+              "path": ["campaigns", "cmp_001"]
+            },
+            "description": "Get detailed information about a specific campaign"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Metrics",
+      "item": [
+        {
+          "name": "Get Metrics Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/metrics/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["metrics", "summary"]
+            },
+            "description": "Get aggregated metrics including totals, averages, best and worst performing campaigns"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Metrics Summary - Active Only",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/metrics/summary?status=active",
+              "host": ["{{baseUrl}}"],
+              "path": ["metrics", "summary"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            },
+            "description": "Get metrics summary for active campaigns only"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Ingest Campaign Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaignId\": \"cmp_001\",\n  \"stats\": {\n    \"date\": \"2025-10-15\",\n    \"impressions\": 125000,\n    \"clicks\": 2500,\n    \"conversions\": 190,\n    \"spend\": 475.50\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["events"]
+            },
+            "description": "Add or update daily statistics for a campaign"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Intent Queries",
+      "item": [
+        {
+          "name": "Top Campaigns by CTR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"show top campaigns by ctr\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intent/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["intent", "query"]
+            },
+            "description": "Natural language query: Get top 5 campaigns sorted by CTR"
+          },
+          "response": []
+        },
+        {
+          "name": "Paused Campaigns",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"list paused campaigns\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intent/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["intent", "query"]
+            },
+            "description": "Natural language query: Filter paused campaigns"
+          },
+          "response": []
+        },
+        {
+          "name": "Best Performing Campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"best performing campaign\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intent/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["intent", "query"]
+            },
+            "description": "Natural language query: Get the campaign with highest conversions"
+          },
+          "response": []
+        },
+        {
+          "name": "Last 7 Days Performance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"show top 5 campaigns by ctr last 7 days\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intent/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["intent", "query"]
+            },
+            "description": "Natural language query: Top campaigns with date filtering"
+          },
+          "response": []
+        },
+        {
+          "name": "Complex Query - Active Meta Campaigns",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"show top 3 active meta campaigns by cvr last 30 days\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/intent/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["intent", "query"]
+            },
+            "description": "Natural language query: Complex multi-filter query"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
